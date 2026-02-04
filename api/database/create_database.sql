@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS plateforme_artisans;
+USE plateforme_artisans;
+
+DROP TABLE IF EXISTS contact;
+DROP TABLE IF EXISTS artisan;
+
+CREATE TABLE artisan (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(255) NOT NULL,
+  specialite VARCHAR(100) NOT NULL,
+  ville VARCHAR(100) NOT NULL,
+  categorie VARCHAR(100) NOT NULL,
+  note FLOAT,
+  email VARCHAR(255),
+  site_web VARCHAR(255),
+  top BOOLEAN DEFAULT false
+);
+
+CREATE TABLE contact (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  message TEXT NOT NULL,
+  artisan_id INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (artisan_id) REFERENCES artisan(id)
+);
